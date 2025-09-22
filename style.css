@@ -26,6 +26,7 @@
   right: 0;
   width: 100%;
   z-index: 1000;
+  transform: translateY(-130%);
   transition: transform 0.3s ease-in-out;
 }
 .navbar .logo {
@@ -96,6 +97,10 @@
     padding: 0.5rem 1rem;
     border-radius: 20px;
     width: 95%;
+    max-width: 100%;
+    margin: 1rem auto;
+    gap: 1rem;
+    flex-wrap: wrap;
   }
   .navbar .logo {
     width: 60px;
@@ -107,8 +112,54 @@
     cursor: pointer;
     background-color: transparent;
   }
+  .navbar .menu-mobile i {
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    padding: 0.3rem;
+  }
+  .navbar .menu-mobile:hover {
+    background-color: rgba(255, 255, 255, 0.0784313725);
+    border-radius: 10px;
+  }
+  .navbar .menu-mobile:focus {
+    background-color: rgba(255, 255, 255, 0.1490196078);
+    border-radius: 10px;
+  }
   .navbar .nav-links {
     display: none;
+    flex-direction: column;
+    width: 100%;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    padding: 2rem 0;
+    transition: max-height 0.3s ease-in-out;
+    overflow: hidden;
+  }
+  .navbar .social-media {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 0.3rem 0;
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.8470588235);
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 1rem;
+  }
+  .navbar .nav-button-link {
+    width: 100%;
+  }
+  .navbar .nav-button-link button {
+    width: 100%;
+  }
+  .navbar .inactive-button {
+    display: none;
+  }
+  .navbar .nav-button-link.active {
+    display: flex !important;
+  }
+  .navbar .nav-links.active {
+    display: flex !important;
   }
 }
 @media (max-width: 480px) {

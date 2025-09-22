@@ -18,7 +18,7 @@
   right: 0;
   width: 100%;
   z-index: 1000;
-  //transform: translateY(-130%); // Inicialmente escondido
+  transform: translateY(-130%); // Inicialmente escondido
   transition: transform 0.3s ease-in-out; // Transição suave para o efeito de esconder/mostrar
 
   .logo {
@@ -100,6 +100,10 @@
     padding: 0.5rem 1rem;
     border-radius: 20px;
     width: 95%;
+    max-width: 100%;
+    margin: 1rem auto;
+    gap: 1rem;
+    flex-wrap: wrap;
 
     .logo {
       width: 60px;
@@ -111,10 +115,65 @@
       color: $text-color;
       cursor: pointer;
       background-color: transparent;
+
+      i {
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        padding: 0.3rem;      
+      }
+    }
+
+    .menu-mobile:hover {
+      background-color: #ffffff14;
+      border-radius: 10px;
+    }
+
+    .menu-mobile:focus {
+      background-color: #ffffff26;
+      border-radius: 10px;
     }
 
     .nav-links {
       display: none; // Esconde os links de navegação no mobile
+      flex-direction: column;
+      width: 100%;
+      border-top: 2px solid rgba(255, 255, 255, 0.1);
+      padding: 2rem 0;
+      transition: max-height 0.3s ease-in-out;
+      overflow: hidden;
+    }
+
+    .social-media {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      width: 100%;
+      padding: 0.3rem 0;
+      font-size: 1.6rem;
+      color: $text-color;
+      border-top: 2px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1rem;
+    }
+
+    .nav-button-link {
+      width: 100%;
+
+      button{
+        width: 100%;
+      }
+    }
+
+    .inactive-button {
+      display: none;
+    }
+
+    .nav-button-link.active {
+      display: flex !important;
+    }
+
+    .nav-links.active {
+      display: flex !important;
     }
   }
 }
