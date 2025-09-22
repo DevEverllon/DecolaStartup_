@@ -10,6 +10,10 @@
   text-decoration: none;
 }
 
+body.no-scroll {
+  overflow: hidden;
+}
+
 .navbar {
   display: flex;
   align-items: center;
@@ -87,6 +91,13 @@
   border: 2px solid #00e0ff;
   box-shadow: 0px 0px 12px #00e0ff;
 }
+.navbar .social-media {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8470588235);
+}
 
 .navbar-hidden {
   transform: translateY(0);
@@ -117,13 +128,11 @@
     display: flex;
     align-items: center;
     padding: 0.3rem;
+    border: 1.9px solid rgba(255, 255, 255, 0.1490196078);
+    border-radius: 10px;
   }
   .navbar .menu-mobile:hover {
     background-color: rgba(255, 255, 255, 0.0784313725);
-    border-radius: 10px;
-  }
-  .navbar .menu-mobile:focus {
-    background-color: rgba(255, 255, 255, 0.1490196078);
     border-radius: 10px;
   }
   .navbar .nav-links {

@@ -1,4 +1,6 @@
 function menuMobile() {
+  const navbar = document.querySelector(".navbar");
+  const body = document.body;
   const menuToggle = document.querySelector(".menu-mobile");
   const menuLinks = document.querySelector(".nav-links");
   const botao = document.querySelector(".nav-button-link");
@@ -7,15 +9,72 @@ function menuMobile() {
   if (menuToggle && menuLinks) {
     menuToggle.addEventListener("click", () => {
       menuLinks.classList.toggle(".active"); // Adiciona a classe 'active' aos links de navegação
+
       if (botao) {
         botao.classList.toggle("inactive-button"); // Adiciona a classe 'inactive-button' ao botão
 
         socialMediaIcons.classList.toggle("inactive-button"); // Adiciona a classe 'inactive-button' aos ícones de mídia social
       }
+      body.classList.toggle("no-scroll"); // Adiciona a classe 'no-scroll' ao body para desativar o scroll
     });
   }
+
+    // Melhoria para UI/UX e correção do fechamento ao clicar fora do menu mobile
+    document.addEventListener("click", (event) => {
+      // Verifica se o menu está aberto
+      const menuIsOpen = menuLinks.classList.contains("active") || menuLinks.classList.contains(".active");
+      
+      // Verifica se o clique foi dentro do menu ou do botão de toggle
+      const isClickInsideMenu = navbar.contains(event.target);
+
+      if (menuIsOpen && !isClickInsideMenu) {
+        menuLinks.classList.remove("active");
+        menuLinks.classList.remove(".active"); // Remove ambas as possíveis classes
+
+        if (botao) {
+          botao.classList.toggle("inactive-button");
+        }
+        if (socialMediaIcons) {
+          socialMediaIcons.classList.toggle("inactive-button");
+        }
+        body.classList.toggle("no-scroll");
+      }
+    });
 }
-menuMobile();
+menuMobile(); // Chama a função para ativar o menu mobile
+
+/*
+  document.addEventListener("click", (event) => {
+    const IsClickInsideMenu = navbar.contains(event.target);
+
+    if (!IsClickInsideMenu) {
+      menuLinks.classList.toggle("active"); // Remove a classe 'active' dos links de navegação
+
+      if (botao) {
+        botao.classList.toggle("inactive-button"); // Remove a classe 'inactive-button' do botão
+        socialMediaIcons.classList.toggle("inactive-button"); // Remove a classe 'inactive-button' dos ícones de mídia social
+      }
+    }
+  }); */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Seleciona o botão hambúrguer e os links de navegação
 const navToggle = document.querySelector(".menu-mobile");
