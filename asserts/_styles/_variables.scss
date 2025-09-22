@@ -1,0 +1,16 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=sora:wght@300;400;500;700&display=swap");
+
+// Colors
+$primary-color: #00e0ff;
+$secondary-color: #00ff85;
+$black-color: #222;
+$background-color: #000;
+$text-color: #ffffffd8;
+
+// Fonts and Shadows
+$font-family: "Poppins", sans-serif;
+$font-family-alt: "Sora", sans-serif;
+$box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+$box-shadow-hover: 0px 0px 12px $primary-color;

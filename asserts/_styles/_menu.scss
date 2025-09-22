@@ -1,0 +1,150 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: $black-color;
+  border-radius: 100px;
+
+  width: 100%;
+  max-width: 1200px;
+  padding: 0.1rem 2rem;
+  margin: 1.5rem auto;
+
+  //   Para deixar-lo fixo no topo
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  //transform: translateY(-130%); // Inicialmente escondido
+  transition: transform 0.3s ease-in-out; // Transição suave para o efeito de esconder/mostrar
+
+  .logo {
+    width: 80px;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+  }
+
+  .menu-mobile {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.9rem;
+  }
+
+  .nav-links li a {
+    position: relative;
+    border-bottom: none;
+    padding-bottom: 0.2rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: $secondary-color;
+      transition: width 0.3s ease;
+    }
+  }
+
+  .nav-links li a:hover {
+    color: $secondary-color;
+
+    &::after {
+      width: 100%;
+    }
+  }
+
+  .nav-button-link button {
+    background-color: transparent;
+    border: 2px solid $primary-color;
+    color: $text-color;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+
+  .nav-button-link button:hover {
+    border: 2px solid $primary-color;
+    box-shadow: $box-shadow-hover;
+  }
+}
+
+// Estilo para esconder a navbar ao rolar para baixo
+.navbar-hidden {
+  transform: translateY(0);
+}
+
+// Estilos responsivos para telas menores
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    width: 95%;
+
+    .logo {
+      width: 60px;
+    }
+
+    .menu-mobile {
+      display: block;
+      font-size: 1.5rem;
+      color: $text-color;
+      cursor: pointer;
+      background-color: transparent;
+    }
+
+    .nav-links {
+      display: none; // Esconde os links de navegação no mobile
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    .logo {
+      width: 50px;
+    }
+
+    .nav-button-link button {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Mostra o menu mobile quando .active está presente
+.navbar.active {
+  .nav-links {
+    display: flex !important;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: $black-color;
+    border-radius: 0 0 20px 20px;
+    gap: 1rem;
+    padding: 1rem 0;
+    z-index: 1100;
+  }
+}
